@@ -19,10 +19,11 @@ $iconsColor: #0984e3 #00d1b2 #ff6b81 #10ac84 #ffd257 #00d1b2 #48c774;
   height: 70px;
   padding: 0;
   color: var(--geek-color-9);
-  background-color: transparent;
-  border: 1px solid var(--geek-color-3);
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  appearance: none;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
   cursor: pointer;
   opacity: 0;
   transform: translateY(-50%);
@@ -34,7 +35,7 @@ $iconsColor: #0984e3 #00d1b2 #ff6b81 #10ac84 #ffd257 #00d1b2 #48c774;
   &::before {
     position: absolute;
     // 鼠标感应范围，数值越大越容易触发显示。
-    inset: -12px;
+    inset: -15px;
     content: '';
   }
 

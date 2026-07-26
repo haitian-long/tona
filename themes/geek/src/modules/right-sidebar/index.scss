@@ -107,11 +107,12 @@
   height: 70px;
   padding: 0;
   color: var(--geek-color-9);
-  // 圆角矩形按钮内部保持透明。
-  background-color: transparent;
-  border: 1px solid var(--geek-color-3);
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  // 完全移除按钮背景层，只保留箭头图标。
+  appearance: none;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
   cursor: pointer;
   // 默认隐藏按钮；改成 1 可让按钮始终显示。
   opacity: 0;
@@ -126,7 +127,7 @@
   &::before {
     position: absolute;
     // 鼠标感应范围：数值越大，鼠标离按钮越远也能触发显示。
-    inset: -12px;
+    inset: -15px;
     content: '';
   }
 
@@ -134,7 +135,7 @@
   &:focus-visible {
     opacity: 1;
     color: var(--color-primary);
-    background-color: transparent;
+    background: none;
   }
 }
 
