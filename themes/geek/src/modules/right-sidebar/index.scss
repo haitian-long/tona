@@ -90,6 +90,74 @@
   font-size: 20px;
 }
 
+.right-sidebar-toggle {
+  // 圆角矩形按钮尺寸；修改宽度时，定位计算会自动保持贴边。
+  --right-sidebar-toggle-width: 16px;
+
+  position: fixed;
+  // 按钮的垂直位置：50% 表示屏幕高度的正中间，可改为 40%、60% 等。
+  top: 50%;
+  // 展开时：按钮左侧贴紧宽度为 19vw 的右侧栏左侧。
+  right: calc(19vw - var(--right-sidebar-toggle-width));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--right-sidebar-toggle-width);
+  height: 70px;
+  padding: 0;
+  color: var(--geek-color-9);
+  // 圆角矩形按钮内部保持透明。
+  background-color: transparent;
+  border: 1px solid var(--geek-color-3);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  cursor: pointer;
+  // 默认隐藏按钮；改成 1 可让按钮始终显示。
+  opacity: 0;
+  // 配合 top: 50% 让按钮自身垂直居中，一般不需要修改。
+  transform: translateY(-50%);
+  transition:
+    right 0.2s ease,
+    opacity 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &::before {
+    position: absolute;
+    // 鼠标感应范围：数值越大，鼠标离按钮越远也能触发显示。
+    inset: -12px;
+    content: '';
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    color: var(--color-primary);
+    background-color: transparent;
+  }
+}
+
+// 右侧栏展开时的显示区域：鼠标进入整个 #sideBar 后显示按钮。
+// 如果只希望靠近按钮才显示，可删除下面这段，保留按钮自身的悬停规则。
+#sideBar:hover ~ .right-sidebar-toggle {
+  opacity: 1;
+}
+
+#home.right-sidebar-collapsed {
+  grid-template-columns: 14vw 1fr 1fr 0;
+
+  #sideBar {
+    visibility: hidden;
+    overflow: hidden;
+  }
+
+  .right-sidebar-toggle {
+    // 收缩时：按钮右侧贴紧窗口右侧。
+    right: 0;
+  }
+}
+
 // 顶部按钮 end
 
 // 日历 start
@@ -226,7 +294,22 @@
 }
 
 // 日历 end
-@media screen and (max-width: 767px) {
+@media screen and (min-width: 769px) and (max-width: 1366px) {
+  .right-sidebar-toggle {
+    // 中等宽度屏幕下右侧栏固定为 280px，按钮左侧仍贴紧边栏左侧。
+    right: calc(280px - var(--right-sidebar-toggle-width));
+  }
+
+  #home.right-sidebar-collapsed {
+    grid-template-columns: 68px 1fr 1fr 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .right-sidebar-toggle {
+    display: none;
+  }
+
   .event-wrapper {
     padding-top: 20px;
 

@@ -11,9 +11,58 @@ import {
 import { isOwner } from '../../utils/cnblog'
 import './index.scss'
 
+const sidebarCollapsedKey = 'geek-left-sidebar-collapsed'
+
 function buildLeftSidebarContainer() {
   const el = $("<div id='left-side'></div>")
   $('#home').append(el)
+}
+
+function buildSidebarToggle() {
+  const home = $('#home')
+  const button = $(`
+    <button
+      class="left-sidebar-toggle"
+      type="button"
+      aria-controls="left-side"
+      aria-label="收缩左侧边栏"
+      title="收缩左侧边栏"
+    >
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+  `)
+
+  const setCollapsed = (collapsed) => {
+    home.toggleClass('left-sidebar-collapsed', collapsed)
+    button
+      .attr('aria-expanded', String(!collapsed))
+      .attr('aria-label', collapsed ? '展开左侧边栏' : '收缩左侧边栏')
+      .attr('title', collapsed ? '展开左侧边栏' : '收缩左侧边栏')
+    button
+      .find('i')
+      .toggleClass('fa-chevron-right', collapsed)
+      .toggleClass('fa-chevron-left', !collapsed)
+  }
+
+  let collapsed = false
+  try {
+    collapsed = localStorage.getItem(sidebarCollapsedKey) === 'true'
+  } catch {
+    // Ignore storage failures and use the expanded state.
+  }
+
+  setCollapsed(collapsed)
+  button.on('click', () => {
+    collapsed = !home.hasClass('left-sidebar-collapsed')
+    setCollapsed(collapsed)
+
+    try {
+      localStorage.setItem(sidebarCollapsedKey, String(collapsed))
+    } catch {
+      // The toggle still works when storage is unavailable.
+    }
+  })
+  home.append(button)
 }
 
 function buildLogo() {
@@ -140,6 +189,7 @@ function removeHeaderToLeftSidebar() {
 
 export function install() {
   buildLeftSidebarContainer()
+  buildSidebarToggle()
   buildLogo()
   buildCustomLinks()
   removeHeaderToLeftSidebar()

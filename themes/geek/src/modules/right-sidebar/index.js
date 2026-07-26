@@ -9,8 +9,57 @@ import {
 import { getMonth, getQuarter, poll } from '../../utils/helpers'
 import './index.scss'
 
+const sidebarCollapsedKey = 'geek-right-sidebar-collapsed'
+
 function flat() {
   $('#sideBar').appendTo($('#home'))
+}
+
+function buildSidebarToggle() {
+  const home = $('#home')
+  const button = $(`
+    <button
+      class="right-sidebar-toggle"
+      type="button"
+      aria-controls="sideBar"
+      aria-label="收缩右侧边栏"
+      title="收缩右侧边栏"
+    >
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  `)
+
+  const setCollapsed = (collapsed) => {
+    home.toggleClass('right-sidebar-collapsed', collapsed)
+    button
+      .attr('aria-expanded', String(!collapsed))
+      .attr('aria-label', collapsed ? '展开右侧边栏' : '收缩右侧边栏')
+      .attr('title', collapsed ? '展开右侧边栏' : '收缩右侧边栏')
+    button
+      .find('i')
+      .toggleClass('fa-chevron-left', collapsed)
+      .toggleClass('fa-chevron-right', !collapsed)
+  }
+
+  let collapsed = false
+  try {
+    collapsed = localStorage.getItem(sidebarCollapsedKey) === 'true'
+  } catch {
+    // Ignore storage failures and use the expanded state.
+  }
+
+  setCollapsed(collapsed)
+  button.on('click', () => {
+    collapsed = !home.hasClass('right-sidebar-collapsed')
+    setCollapsed(collapsed)
+
+    try {
+      localStorage.setItem(sidebarCollapsedKey, String(collapsed))
+    } catch {
+      // The toggle still works when storage is unavailable.
+    }
+  })
+  home.append(button)
 }
 
 function buildTopBtns() {
@@ -101,6 +150,7 @@ function buildCalendar() {
 
 export function install() {
   flat()
+  buildSidebarToggle()
   buildTopBtns()
   buildStatistics()
   buildGithubIcon()
