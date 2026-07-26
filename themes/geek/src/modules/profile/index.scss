@@ -163,6 +163,24 @@
   .profile-msg {
     left: 83px;
     bottom: 51px;
+
+    .profile-nickname,
+    .profile-nickname:link,
+    .profile-nickname:visited,
+    .profile-nickname:hover,
+    .profile-nickname:active,
+    .profile-followers,
+    .profile-followers:link,
+    .profile-followers:visited,
+    .profile-followers:hover,
+    .profile-followers:active,
+    .profile-following,
+    .profile-following:link,
+    .profile-following:visited,
+    .profile-following:hover,
+    .profile-following:active {
+      color: #fff !important;
+    }
   }
 
   .profile-banner {
