@@ -22,6 +22,10 @@ export const cnblogHome = cnblog
 export const rss = `${cnblog}/${currentBlogApp}/rss`
 /* 用户博客首页 */
 export const index = `${cnblog}/${currentBlogApp}`
+/* 日记 */
+export const diary = `${index}/MyDiary.html`
+/* 随笔 */
+export const posts = `${index}/p`
 /* 我赞 */
 export const mydigged = `${cnblog}/aggsite/mydigged`
 /* 我评 */

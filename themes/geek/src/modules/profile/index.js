@@ -4,9 +4,11 @@ import {
   appIng,
   appQ,
   appWz,
+  diary,
   followersDetailsUrl,
   followingDetailsUrl,
   index,
+  posts,
 } from '../../constants/links'
 import {
   follow,
@@ -41,6 +43,14 @@ function createBackground() {
 function createMenu() {
   const el = $('<div>').addClass('profile-menu')
   const menuItem = [
+    {
+      title: '随笔',
+      url: posts,
+    },
+    {
+      title: '日记',
+      url: diary,
+    },
     {
       title: '收藏',
       url: appWz,
